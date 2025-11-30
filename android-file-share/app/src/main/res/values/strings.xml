@@ -1,0 +1,14 @@
+<resources>
+    <string name="app_name">PC File Share</string>
+    <string name="connect">Connect to PC</string>
+    <string name="select_file">Select File</string>
+    <string name="send_file">Send File</string>
+    <string name="pc_ip_hint">PC IP Address</string>
+    <string name="port_hint">Port (3333)</string>
+    <string name="connection_success">Connected successfully!</string>
+    <string name="connection_failed">Connection failed</string>
+    <string name="file_sent_success">File sent successfully!</string>
+    <string name="file_sent_failed">File send failed</string>
+    <string name="select_file_first">Please select a file first</string>
+    <string name="enter_valid_ip">Please enter valid IP and port</string>
+</resources>

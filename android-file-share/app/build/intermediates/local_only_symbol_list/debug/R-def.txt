@@ -1,0 +1,31 @@
+R_DEF: Internal format may change without notice
+local
+color colorAccent
+color colorPrimary
+color colorPrimaryDark
+color ic_launcher_background
+drawable ic_launcher_foreground
+id btnClearLogs
+id btnSelectFile
+id btnSendFile
+id btnTestConnection
+id etPcIp
+id etPort
+id tvLog
+id tvSelectedFile
+layout activity_main
+mipmap ic_launcher
+mipmap ic_launcher_round
+string app_name
+string connect
+string connection_failed
+string connection_success
+string enter_valid_ip
+string file_sent_failed
+string file_sent_success
+string pc_ip_hint
+string port_hint
+string select_file
+string select_file_first
+string send_file
+style AppTheme
