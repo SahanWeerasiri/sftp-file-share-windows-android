@@ -14,14 +14,28 @@
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="📱 PC File Share"
+            android:text="PC File Share"
             android:textSize="24sp"
             android:textStyle="bold"
             android:gravity="center"
-            android:layout_marginBottom="24dp"
-            android:textColor="#333" />
+            android:layout_marginBottom="8dp"
+            android:textColor="#333333" />
 
-        <!-- Connection Settings Card -->
+        <!-- Connection Status Banner -->
+        <TextView
+            android:id="@+id/tvConnectionStatus"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Not connected — Scan for PCs"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:gravity="center"
+            android:padding="10dp"
+            android:layout_marginBottom="16dp"
+            android:background="#FFF3E0"
+            android:textColor="#E65100" />
+
+        <!-- Connected Devices Card -->
         <androidx.cardview.widget.CardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -35,54 +49,109 @@
                 android:orientation="vertical"
                 android:padding="16dp">
 
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:layout_marginBottom="10dp">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Connected Devices"
+                        android:textSize="18sp"
+                        android:textStyle="bold" />
+
+                    <Button
+                        android:id="@+id/btnScanDevices"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Scan Devices"
+                        android:backgroundTint="#2196F3"
+                        android:textColor="@android:color/white" />
+                </LinearLayout>
+
+                <ListView
+                    android:id="@+id/lvDevices"
+                    android:layout_width="match_parent"
+                    android:layout_height="130dp"
+                    android:background="#FAFAFA"
+                    android:nestedScrollingEnabled="true"
+                    android:choiceMode="singleChoice"
+                    android:layout_marginBottom="8dp" />
+
                 <TextView
+                    android:id="@+id/tvSelectedDevice"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="PC Connection Settings"
-                    android:textSize="18sp"
-                    android:textStyle="bold"
-                    android:layout_marginBottom="16dp" />
+                    android:text="Selected device: None"
+                    android:textSize="13sp"
+                    android:textColor="#555555"
+                    android:layout_marginBottom="10dp" />
 
-                <!-- PC IP Input -->
-                <com.google.android.material.textfield.TextInputLayout
+                <!-- Manual IP / Port fallback -->
+                <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginBottom="12dp"
-                    android:hint="@string/pc_ip_hint">
+                    android:orientation="horizontal"
+                    android:layout_marginBottom="12dp">
 
-                    <com.google.android.material.textfield.TextInputEditText
-                        android:id="@+id/etPcIp"
-                        android:layout_width="match_parent"
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:text="192.168.1."
-                        android:inputType="phone" />
+                        android:layout_weight="2"
+                        android:layout_marginEnd="8dp"
+                        android:hint="@string/pc_ip_hint">
 
-                </com.google.android.material.textfield.TextInputLayout>
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/etPcIp"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text=""
+                            android:inputType="phone" />
+                    </com.google.android.material.textfield.TextInputLayout>
 
-                <!-- Port Input -->
-                <com.google.android.material.textfield.TextInputLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginBottom="16dp"
-                    android:hint="@string/port_hint">
-
-                    <com.google.android.material.textfield.TextInputEditText
-                        android:id="@+id/etPort"
-                        android:layout_width="match_parent"
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:text="3333"
-                        android:inputType="number" />
+                        android:layout_weight="1"
+                        android:hint="@string/port_hint">
 
-                </com.google.android.material.textfield.TextInputLayout>
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/etPort"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="3333"
+                            android:inputType="number" />
+                    </com.google.android.material.textfield.TextInputLayout>
+                </LinearLayout>
 
-                <!-- Test Connection Button -->
-                <Button
-                    android:id="@+id/btnTestConnection"
+                <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Test Connection"
-                    android:backgroundTint="#2196F3"
-                    android:textColor="@android:color/white" />
+                    android:orientation="horizontal">
+
+                    <Button
+                        android:id="@+id/btnConnectRequest"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Send Connection Request"
+                        android:backgroundTint="#1976D2"
+                        android:textColor="@android:color/white" />
+
+                    <Button
+                        android:id="@+id/btnDisconnect"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Disconnect"
+                        android:layout_marginStart="8dp"
+                        android:visibility="gone"
+                        android:backgroundTint="#D32F2F"
+                        android:textColor="@android:color/white" />
+                </LinearLayout>
 
             </LinearLayout>
 
@@ -104,12 +173,11 @@
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="File Transfer"
+                    android:text="Send &amp; Receive Files"
                     android:textSize="18sp"
                     android:textStyle="bold"
-                    android:layout_marginBottom="16dp" />
+                    android:layout_marginBottom="12dp" />
 
-                <!-- Selected File Info -->
                 <TextView
                     android:id="@+id/tvSelectedFile"
                     android:layout_width="match_parent"
@@ -118,15 +186,14 @@
                     android:textSize="14sp"
                     android:padding="12dp"
                     android:background="#f0f0f0"
-                    android:layout_marginBottom="16dp"
+                    android:layout_marginBottom="12dp"
                     android:gravity="center" />
 
-                <!-- File Selection Buttons -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="horizontal"
-                    android:layout_marginBottom="16dp">
+                    android:layout_marginBottom="10dp">
 
                     <Button
                         android:id="@+id/btnSelectFile"
@@ -147,8 +214,15 @@
                         android:layout_marginStart="8dp"
                         android:backgroundTint="#FF9800"
                         android:textColor="@android:color/white" />
-
                 </LinearLayout>
+
+                <TextView
+                    android:id="@+id/tvReceiveInfo"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Files received from PC are saved to Downloads/PCFileShare/"
+                    android:textSize="12sp"
+                    android:textColor="#666666" />
 
             </LinearLayout>
 
@@ -177,6 +251,7 @@
                     android:layout_marginBottom="8dp" />
 
                 <ScrollView
+                    android:id="@+id/svLog"
                     android:layout_width="match_parent"
                     android:layout_height="150dp"
                     android:background="#f8f8f8"
@@ -186,13 +261,12 @@
                         android:id="@+id/tvLog"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="Ready to connect...\n"
+                        android:text="Ready...\n"
                         android:textSize="12sp"
                         android:textIsSelectable="true" />
 
                 </ScrollView>
 
-                <!-- Clear Logs Button -->
                 <Button
                     android:id="@+id/btnClearLogs"
                     android:layout_width="wrap_content"

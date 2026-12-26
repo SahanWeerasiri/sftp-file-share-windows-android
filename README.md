@@ -1,214 +1,69 @@
-# 📱 WiFi File Share - PC to Mobile File Transfer
+# WiFi File Share - Ubuntu PC & Android Mobile
 
-A lightweight file sharing solution that allows you to transfer files from your Android device to your PC over WiFi without cables or internet connection.
+A lightweight, zero-internet local Wi-Fi file sharing solution between your **Ubuntu PC** and **Android phone** (e.g. Redmi 15 hotspot).
 
-## ✨ Features
+## Features
 
-- 🚀 **Fast WiFi Transfer** - Direct file transfer over local network
-- 📂 **Full Storage Access** - Access files from anywhere on your device (Android 11+)
-- 🔒 **No Internet Required** - Works on local WiFi network
-- 💾 **All File Types** - Transfer images, videos, audio, documents, and more
-- 🖥️ **Simple PC Server** - Easy-to-use Java server application
-- 📱 **Native Android App** - Clean, material design interface
+- **Hotspot Ready ("Redmi 15")** - Automatically detects when your Ubuntu PC connects to your mobile hotspot and advertises itself on the network.
+- **Device Discovery** - Mobile app lists connected/discovered PCs on the hotspot (no manual IP typing needed, with manual IP fallback).
+- **Request & Accept Handshake** - Mobile selects the PC and sends a connection request; PC waits and accepts (`y`/`n`).
+- **Bidirectional Transfer** - Once connected, both sides can send and receive files (Mobile -> PC and PC -> Mobile).
 
-## 📋 Prerequisites
+## Quick Start (Ubuntu PC)
 
-### For PC Server:
-- **Java JDK 8 or higher** - [Download here](https://www.oracle.com/java/technologies/downloads/)
-- Windows, macOS, or Linux
-- Connected to WiFi network
-
-### For Android App:
-- **Android Studio** (for building) - [Download here](https://developer.android.com/studio)
-- Android device with **Android 5.0+** (API 21+)
-- USB debugging enabled (for installation)
-
-## 🚀 Quick Start
-
-### 1️⃣ Setup PC Server
-
-1. **Clone or download this repository**
-   ```powershell
-   git clone <repository-url>
-   cd sftp-file-share
+1. **Ensure Java JDK is installed:**
+   ```bash
+   sudo apt update && sudo apt install -y openjdk-21-jdk
    ```
 
-2. **Compile the Java code** (if not already compiled)
-   ```powershell
-   javac -d bin src/**/*.java
+2. **Allow ports if UFW firewall is enabled:**
+   ```bash
+   sudo ufw allow 3333/tcp
+   sudo ufw allow 3334/tcp
+   sudo ufw allow 3335/udp
    ```
 
-3. **Run the server**
-   ```powershell
-   # Using PowerShell script (recommended)
-   .\run-server.ps1
-   
-   # Or run directly
-   java -cp "bin;lib/*" main.FileShareServer
+3. **Start the PC server:**
+   ```bash
+   chmod +x run-server.sh
+   ./run-server.sh
    ```
+   *(Optional: pass a different hotspot name with `./run-server.sh --ssid "My Hotspot"`)*
 
-4. **Note the IP address and port** shown in the console
-   ```
-   Your PC IP Address: 192.168.1.100
-   File Transfer Port: 3333
-   ```
+4. **Connect Ubuntu to your mobile hotspot (`Redmi 15`):**
+   - As soon as Ubuntu connects to `Redmi 15`, the server detects the hotspot IP and waits for a connection request.
 
-### 2️⃣ Build Android App
+## Connection & Transfer Flow
 
-#### Option A: Using Android Studio (Recommended)
+1. **On Mobile (Android App):**
+   - Turn on your mobile hotspot (`Redmi 15`) and connect your Ubuntu PC to it.
+   - Open **PC File Share** on your phone.
+   - Tap **Scan Devices** to see connected PCs.
+   - Tap your PC in the **Connected Devices** list to select it.
+   - Tap **Send Connection Request**.
 
-1. **Open the Android project**
-   - Launch Android Studio
-   - Open `android-file-share` folder
+2. **On Ubuntu PC:**
+   - The terminal displays the incoming request from your phone:
+     ```
+     Incoming connection request!
+       Device: Redmi 15
+       IP:     192.168.x.1
+     Accept connection? (y/n):
+     ```
+   - Type `y` and press Enter to accept.
 
-2. **Wait for Gradle sync** to complete
+3. **Send & Receive Files:**
+   - **Mobile -> PC:** Tap **Select File**, choose a file, and tap **Send File**. Saved to `received-files/` on Ubuntu.
+   - **PC -> Mobile:** In the Ubuntu terminal, type:
+     ```
+     send /path/to/your/file
+     ```
+     The file is sent directly to your phone and saved in `Downloads/PCFileShare/`.
 
-3. **Build and install**
-   - Connect your Android device via USB
-   - Enable USB debugging in Developer Options
-   - Click **Run** (▶️) or press `Shift+F10`
+## Building the Android App on Ubuntu
 
-#### Option B: Using Command Line
-
-1. **Navigate to Android project**
-   ```powershell
-   cd android-file-share
-   ```
-
-2. **Build the APK**
-   ```powershell
-   .\gradlew.bat assembleDebug
-   ```
-
-3. **Install to connected device**
-   ```powershell
-   .\gradlew.bat installDebug
-   ```
-   
-   Or manually install the APK:
-   ```powershell
-   adb install app\build\outputs\apk\debug\app-debug.apk
-   ```
-
-### 3️⃣ Transfer Files
-
-1. **Open the app** on your Android device
-
-2. **Grant permissions**
-   - For Android 11+: Enable "All files access" permission
-   - For Android 10-: Grant storage permission
-
-3. **Enter PC details**
-   - IP Address: (from server console, e.g., `192.168.1.100`)
-   - Port: `3333` (default)
-
-4. **Test connection** (optional but recommended)
-
-5. **Select and send files**
-   - Tap "Select File"
-   - Choose any file from your device
-   - Tap "Send File"
-
-6. **Check received files** on PC
-   - Files are saved in `received-files/` folder
-
-## 📁 Project Structure
-
+```bash
+cd android-file-share
+JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64 ./gradlew assembleDebug
 ```
-sftp-file-share/
-├── android-file-share/          # Android mobile app
-│   ├── app/
-│   │   ├── src/main/
-│   │   │   ├── java/.../MainActivity.java
-│   │   │   ├── res/              # App resources
-│   │   │   └── AndroidManifest.xml
-│   │   └── build.gradle
-│   └── build.gradle
-├── src/                          # PC server source code
-│   └── main/
-│       ├── FileShareServer.java  # Main server
-│       └── MobileClientSimulator.java
-├── bin/                          # Compiled Java classes
-├── lib/                          # Java dependencies
-├── received-files/               # Received files folder
-├── run-server.ps1               # Server launcher script
-└── README.md                     # This file
-```
-
-## ⚙️ Configuration
-
-### Server Ports
-- **File Transfer Port**: `3333` (default)
-- **Command Port**: `3334` (default)
-
-To change ports, modify `FileShareServer.java`:
-```java
-private static final int FILE_TRANSFER_PORT = 3333;
-private static final int COMMAND_PORT = 3334;
-```
-
-### Android App
-- Default IP and port are saved for convenience
-- Logs can be cleared using "Clear Logs" button
-
-## 🔧 Troubleshooting
-
-### PC Server Issues
-
-**"Java not found"**
-- Install Java JDK 8+ and add to PATH
-- Verify: `java -version`
-
-**"Port already in use"**
-- Close other applications using port 3333/3334
-- Or change ports in the code
-
-**"No IP address shown"**
-- Ensure you're connected to WiFi
-- Check firewall settings
-
-### Android App Issues
-
-**"Permission denied" errors**
-- For Android 11+: Grant "All files access" in settings
-- For Android 10-: Grant storage permission when prompted
-
-**"Connection failed"**
-- Ensure both devices are on the same WiFi network
-- Check if PC server is running
-- Verify IP address and port are correct
-- Disable firewall temporarily to test
-
-**"Build failed" - Gradle/Java compatibility**
-- Project uses Gradle 8.10 (supports Java 23)
-- Ensure Android SDK is properly installed
-- Check `local.properties` has correct SDK path
-
-## 🛠️ Building Requirements
-
-### Android App Build Requirements
-- **Gradle**: 8.10
-- **Android Gradle Plugin**: 8.1.0
-- **Compile SDK**: 34
-- **Min SDK**: 21 (Android 5.0)
-- **Target SDK**: 34
-- **Java Version**: 8 - 23 supported
-
-## 📝 Development Notes
-
-- The app uses `ACTION_GET_CONTENT` for file selection (compatible with all Android versions)
-- For Android 11+, `MANAGE_EXTERNAL_STORAGE` permission enables full file system access
-- Files are transferred over raw TCP sockets
-- No external dependencies required for the server
-
-## 🤝 Contributing
-
-Feel free to submit issues and enhancement requests!
-
-## 📄 License
-
-This project is open source and available for personal and educational use.
-
-## 🙏 Acknowledgments
-
-Built with Java and Android SDK using modern Android development practices.
+The APK will be at `android-file-share/app/build/outputs/apk/debug/app-debug.apk`.

@@ -1,2 +1,4 @@
 received-files/
 .gradle/
+android-file-share/app/build/
+android-file-share/.gradle/
